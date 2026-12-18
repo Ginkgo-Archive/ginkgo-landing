@@ -73,3 +73,23 @@ A aplicação é autossuficiente e não depende de URLs privadas do ambiente Man
 3. definir valor simbólico da reunião;
 4. definir preços/limites do plano de manutenção, se desejado;
 5. conectar o configurador a n8n/webhook quando a captação automatizada for ativada.
+
+## Deploy estático independente
+
+O Worker atende `ginkgoaisystems.com` e `www.ginkgoaisystems.com`.
+Use apenas o build público deste projeto em `dist/public`. Mantenha
+segredos fora do build. Use credenciais de implantação próprias deste
+projeto e confira no Cloudflare se os dois nomes estão livres antes da primeira publicação.
+
+- `./deploy.sh` valida o destino e simula o deploy sem alterar DNS.
+- `./deploy.sh --publish` publica o Worker e vincula os dois domínios personalizados.
+- Para reverter, restaure a versão anterior deste Worker no Cloudflare.
+  Na primeira publicação, remova apenas os vínculos recém-criados se necessário.
+
+Sem rotas curinga, URLs de preview ou workers.dev. Os subdomínios de produtos e
+os outros projetos permanecem independentes.
+
+A raiz e www servem a mesma landing institucional nesta etapa. Os produtos
+`leaf`, `pay`, `pyre`, o gateway `api` e a página `status` terão deploys
+próprios em ginkgoaisystems.com. Mantenha `agents`, `ops`, `n8n` e
+`pyre-api` em rede privada. Nenhuma rota deste Worker cobre schaunstays.com.
