@@ -73,3 +73,18 @@ A aplicação é autossuficiente e não depende de URLs privadas do ambiente Man
 3. definir valor simbólico da reunião;
 4. definir preços/limites do plano de manutenção, se desejado;
 5. conectar o configurador a n8n/webhook quando a captação automatizada for ativada.
+
+## Deploy estático independente
+
+Destino exclusivo deste Worker em .
+Use apenas o build público deste projeto em . Mantenha
+segredos fora do build. Use credenciais de implantação próprias deste
+projeto e confira no Cloudflare se o nome está livre antes da primeira publicação.
+
+-  valida o destino e simula o deploy sem alterar DNS.
+-  publica o Worker e vincula o domínio personalizado.
+- Para reverter, restaure a versão anterior deste Worker no Cloudflare.
+  Na primeira publicação, remova apenas o vínculo recém-criado se necessário.
+
+Sem rotas curinga, URLs de preview ou workers.dev. O domínio raiz e
+os outros projetos permanecem independentes.
