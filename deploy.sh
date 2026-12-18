@@ -9,7 +9,8 @@ test -s dist/public/index.html || { echo "Build ausente em dist/public" >&2; exi
 node -e '
 const c = require("./wrangler.json")
 if (c.name !== "ginkgo-landing" || c.workers_dev !== false || c.preview_urls !== false ||
-    c.routes?.length !== 1 || c.routes[0].pattern !== "www.ginkgoaisystems.com" ||
+    c.routes?.length !== 2 || c.routes[0].pattern !== "ginkgoaisystems.com" ||
+    c.routes[1].pattern !== "www.ginkgoaisystems.com" || c.routes[1].custom_domain !== true ||
     c.routes[0].custom_domain !== true || c.assets.directory !== "./dist/public") process.exit(1)
 '
 set -- "${1:---dry-run}"

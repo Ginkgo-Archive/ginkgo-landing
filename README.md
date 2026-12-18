@@ -76,15 +76,20 @@ A aplicação é autossuficiente e não depende de URLs privadas do ambiente Man
 
 ## Deploy estático independente
 
-Destino exclusivo deste Worker em .
-Use apenas o build público deste projeto em . Mantenha
+O Worker atende `ginkgoaisystems.com` e `www.ginkgoaisystems.com`.
+Use apenas o build público deste projeto em `dist/public`. Mantenha
 segredos fora do build. Use credenciais de implantação próprias deste
-projeto e confira no Cloudflare se o nome está livre antes da primeira publicação.
+projeto e confira no Cloudflare se os dois nomes estão livres antes da primeira publicação.
 
--  valida o destino e simula o deploy sem alterar DNS.
--  publica o Worker e vincula o domínio personalizado.
+- `./deploy.sh` valida o destino e simula o deploy sem alterar DNS.
+- `./deploy.sh --publish` publica o Worker e vincula os dois domínios personalizados.
 - Para reverter, restaure a versão anterior deste Worker no Cloudflare.
-  Na primeira publicação, remova apenas o vínculo recém-criado se necessário.
+  Na primeira publicação, remova apenas os vínculos recém-criados se necessário.
 
-Sem rotas curinga, URLs de preview ou workers.dev. O domínio raiz e
+Sem rotas curinga, URLs de preview ou workers.dev. Os subdomínios de produtos e
 os outros projetos permanecem independentes.
+
+A raiz e www servem a mesma landing institucional nesta etapa. Os produtos
+`leaf`, `pay`, `pyre`, o gateway `api` e a página `status` terão deploys
+próprios em ginkgoaisystems.com. Mantenha `agents`, `ops`, `n8n` e
+`pyre-api` em rede privada. Nenhuma rota deste Worker cobre schaunstays.com.
